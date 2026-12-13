@@ -41,7 +41,7 @@ db.auth.onAuthStateChange((_e, session) => {
   user = session?.user ?? null;
   $('#gate').hidden = !!user;
   $('#app').hidden = !user;
-  if (user) setTimeout(load, 0); // ห้าม await supabase ใน callback นี้โดยตรง
+  if (user) { window.scrollTo(0, 0); setTimeout(load, 0); } // ห้าม await supabase ใน callback นี้โดยตรง
 });
 const DOMAIN = '@memories.app'; // อีเมลสมมติ ไม่มีการส่งอีเมลจริง
 let signup = false;
@@ -58,8 +58,15 @@ $('#loginForm').onsubmit = async e => {
   const err = $('#loginError'); err.textContent = '';
   const email = $('#username').value.trim().toLowerCase() + DOMAIN, password = $('#password').value;
   if (signup) {
-    const {error} = await db.auth.signUp({email, password, options: {data: {invite: $('#invite').value.trim()}}});
-    if (error) err.textContent = /already|registered/i.test(error.message) ? 'ชื่อนี้มีคนใช้แล้ว' : 'สร้างบัญชีไม่สำเร็จ ตรวจรหัสเชิญอีกครั้ง';
+    const {data, error} = await db.auth.signUp({email, password, options: {data: {invite: $('#invite').value.trim()}}});
+    if (error) { err.textContent = /already|registered/i.test(error.message) ? 'ชื่อนี้มีคนใช้แล้ว' : 'สร้างบัญชีไม่สำเร็จ ตรวจรหัสเชิญอีกครั้ง'; return; }
+    if (data.user?.identities?.length === 0) { err.textContent = 'ชื่อนี้มีคนใช้แล้ว'; return; }
+    if (!data.session) { // ถ้า Supabase ไม่ล็อกอินให้ ลองล็อกอินต่อทันที
+      const {error: e2} = await db.auth.signInWithPassword({email, password});
+      if (e2) err.textContent = /confirm/i.test(e2.message)
+        ? 'สร้างบัญชีแล้ว แต่ Supabase ยังเปิด Confirm email อยู่ ให้ปิดก่อนแล้วล็อกอินใหม่'
+        : 'สร้างบัญชีแล้ว ลองกดกลับไปล็อกอินอีกครั้ง';
+    }
   } else {
     const {error} = await db.auth.signInWithPassword({email, password});
     if (error) err.textContent = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
