@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#D4C8F5">
 <title>ความทรงจำของเรา</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,10 +18,12 @@
     <div class="center"><span data-pix="mochi" data-s="6"></span></div>
     <h1>ความทรงจำของเรา</h1>
     <p class="soft">ล็อกอินเพื่อดูและเพิ่มความทรงจำใหม่</p>
-    <label>อีเมล<input id="email" type="email" required autocomplete="username"></label>
-    <label>รหัสผ่าน<input id="password" type="password" required autocomplete="current-password"></label>
+    <label>ชื่อผู้ใช้ (อังกฤษ ตัวเลข หรือ _ )<input id="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="ใช้ตัวอักษรอังกฤษ ตัวเลข หรือ _ ความยาว 3-20 ตัว" autocomplete="username"></label>
+    <label>รหัสผ่าน (อย่างน้อย 6 ตัว)<input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    <label id="inviteRow" hidden>รหัสเชิญ<input id="invite" autocomplete="off"></label>
     <p id="loginError" class="err" role="alert"></p>
-    <button class="btn" type="submit">เข้าสู่ระบบ</button>
+    <button class="btn" id="gateBtn" type="submit">เข้าสู่ระบบ</button>
+    <button class="btn ghost" id="modeBtn" type="button">สร้างบัญชีใหม่</button>
   </form>
 </section>
 
@@ -30,6 +33,7 @@
     <div class="tools pad">
       <h1><span data-pix="heart" data-s="3"></span> ความทรงจำของเรา <span data-pix="sparkle" data-s="3"></span></h1>
       <input id="search" type="search" placeholder="ค้นหาความทรงจำ…" aria-label="ค้นหา">
+      <button class="avatar" id="meBtn" type="button" aria-label="โปรไฟล์ของฉัน"></button>
       <button class="btn" id="newBtn" type="button">+ ความทรงจำใหม่</button>
       <button class="btn ghost" id="logoutBtn" type="button">ออกจากระบบ</button>
     </div>
@@ -58,6 +62,16 @@
     <label>รูปภาพ (เลือกได้หลายรูป)<input id="files" type="file" accept="image/*" multiple></label>
     <div id="preview"></div>
     <button id="saveBtn" class="btn" type="submit">บันทึก</button>
+  </form>
+</dialog>
+
+<dialog id="profile" class="win c1">
+  <div class="bar"><span>profile.exe</span><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
+  <form id="profForm" class="pad center">
+    <div id="profPreview" class="avatar lg"></div>
+    <p id="profName" class="soft"></p>
+    <label>เลือกรูปโปรไฟล์ใหม่<input id="profFile" type="file" accept="image/*"></label>
+    <button id="profSave" class="btn" type="submit">บันทึกรูป</button>
   </form>
 </dialog>
 
