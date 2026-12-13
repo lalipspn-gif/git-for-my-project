@@ -35,7 +35,7 @@ p{overflow-wrap:anywhere}
 /* หน้าก่อนเข้าระบบ: จัดกึ่งกลาง พอดีจอ ไม่มี scroll bar ถ้าเนื้อหาไม่เกินจอ */
 .stage{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:12px}
 .card-auth{width:min(400px,100%)} .card-auth.wide{width:min(460px,100%)}
-.feat{list-style:none;margin:0 0 12px;padding:0;text-align:left;display:inline-block;font-size:14px}
+.feat{list-style:none;margin:0 auto 12px;padding:0;text-align:left;display:block;width:fit-content;max-width:100%;font-size:14px}
 .feat li{display:flex;align-items:center;gap:10px;margin:4px 0}
 .feat li span{flex:none;width:24px;display:flex;justify-content:center}
 
