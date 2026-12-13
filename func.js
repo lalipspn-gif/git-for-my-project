@@ -1,10 +1,19 @@
 /* ===== 1) ใส่ค่าจาก Supabase: Project Settings → API ===== */
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-ANON-PUBLIC-KEY'; // ใช้ anon (public) key เท่านั้น ห้ามใช้ service_role
+const SUPABASE_URL = 'https://weahywzmabrsdktmuofl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_z61c5wbT7KFW-ohJPcyPpw_wC8hP4wN'; // ใช้ anon (public) key เท่านั้น ห้ามใช้ service_role
 
 // persistSession = จำการล็อกอินไว้ในเครื่อง เปิดเว็บใหม่ก็ยังเข้าได้เลย
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
-  {auth: {persistSession: true, autoRefreshToken: true, storage: window.localStorage}});
+let db = null;
+try {
+  db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY,
+    {auth: {persistSession: true, autoRefreshToken: true, storage: window.localStorage}});
+} catch (err) { console.error('Supabase init failed:', err); }
+if (!db) { // โหลดไลบรารีไม่ได้ → ใช้ตัวแทน เพื่อให้หน้าเว็บยังสลับหน้าได้ และแจ้งผู้ใช้
+  const bad = async () => ({data: null, error: {message: 'offline'}});
+  db = {auth: {onAuthStateChange: cb => setTimeout(() => cb('INITIAL_SESSION', null), 0), signInWithPassword: bad, signUp: bad, signOut: bad},
+    rpc: bad, from: () => ({select: bad}), storage: {from: () => ({})}};
+  window.addEventListener('load', () => setTimeout(() => toast('เชื่อมต่อ Supabase ไม่ได้ ลองกด Ctrl+Shift+R หรือตรวจอินเทอร์เน็ต'), 300));
+}
 const BUCKET = 'memories';
 const DOMAIN = '@memories.app'; // อีเมลสมมติ (ผู้ใช้ใช้แค่ชื่อกับรหัสผ่าน) ไม่มีการส่งอีเมลจริง
 const $ = s => document.querySelector(s);
@@ -22,6 +31,9 @@ let started = false, lastUid = null, authView = 'intro', editing = null, poll = 
 /* ===== pixel art (แถวคือครึ่งซ้าย แล้วสะท้อนเป็นครึ่งขวา) ===== */
 const I = '#4B3F7C', SK = '#FFE3D3', CH = '#FFB0C8';
 const ART = {
+  camera: {full:true, pal:{o:I,p:'#FFA8C5',l:'#9CC4F5'}, rows:['...oooo...','oooooooooo','oppppppppo','oppooooppo','oppolloppo','oppolloppo','oppooooppo','oppppppppo','oooooooooo']},
+  lock:   {full:true, pal:{o:I,l:'#C9B8F5'}, rows:['..oooo..','.o....o.','.o....o.','oooooooo','ollllllo','olloollo','ollllllo','oooooooo']},
+  letter: {full:true, pal:{o:I,y:'#FFF0B5',p:'#FF9DBB'}, rows:['oooooooooo','ooyyyyyyoo','oyooyyooyo','oyyyooyyyo','oyyyppyyyo','oyyyyyyyyo','oooooooooo']},
   heart:   {pal:{o:I,p:'#FF9DBB'}, rows:['.oo..','opppo','opppp','opppp','.oppp','..opp','...op','....o']},
   sparkle: {pal:{y:'#E8B93A'}, odd:true, rows:['...y','..yy','yyyy','..yy','...y']},
   boy: {pal:{o:I,k:'#2E2A4F',s:SK,e:I,c:CH,m:I,n:'#4C5FA8',w:'#fff',l:'#B8A6F2'}, rows:[
@@ -33,7 +45,7 @@ const ART = {
 };
 function pix(name, s = 4) {
   const a = ART[name], w = Math.max(...a.rows.map(r => r.length));
-  const rows = a.rows.map(r => { const h = r.padEnd(w, r.slice(-1)); return h + [...(a.odd ? h.slice(0, -1) : h)].reverse().join(''); });
+  const rows = a.rows.map(r => { if (a.full) return r.padEnd(w, '.'); const h = r.padEnd(w, r.slice(-1)); return h + [...(a.odd ? h.slice(0, -1) : h)].reverse().join(''); });
   let rects = '';
   rows.forEach((r, y) => [...r].forEach((c, x) => { if (a.pal[c]) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${a.pal[c]}"/>`; }));
   const W = rows[0].length, H = rows.length;

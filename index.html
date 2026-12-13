@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -20,9 +20,9 @@
       <h1>ความทรงจำของเรา</h1>
       <p class="soft">พื้นที่ส่วนตัวของเรา 2 คน เก็บรูปและบันทึกเรื่องราวดี ๆ ไว้ด้วยกัน</p>
       <ul class="feat">
-        <li>📷 เก็บรูปและไดอารี่ไว้ในที่เดียว</li>
-        <li>🔒 เห็นกันแค่สองคน ด้วยรหัสลับของห้อง</li>
-        <li>💌 เข้ามาดูได้ทุกเมื่อ ไม่ต้องล็อกอินใหม่</li>
+        <li><span data-pix="camera" data-s="2"></span>เก็บรูปและไดอารี่ไว้ในที่เดียว</li>
+        <li><span data-pix="lock" data-s="2"></span>เห็นกันแค่สองคน ด้วยรหัสลับของห้อง</li>
+        <li><span data-pix="letter" data-s="2"></span>เข้ามาดูได้ทุกเมื่อ ไม่ต้องล็อกอินใหม่</li>
       </ul>
       <button class="btn" id="goLogin" type="button">เข้าสู่ระบบ</button>
       <button class="btn ghost" id="goSignup" type="button">สร้างบัญชีใหม่</button>
@@ -142,6 +142,6 @@
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="fuc.js"></script>
+<script src="fuc.js?v=3"></script>
 </body>
 </html>
