@@ -12,19 +12,78 @@
 </head>
 <body>
 
-<section id="gate" class="win c0">
-  <div class="bar"><span>login.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
-  <form id="loginForm" class="pad">
-    <div class="center"><span data-pix="mochi" data-s="6"></span></div>
-    <h1>ความทรงจำของเรา</h1>
-    <p class="soft">ล็อกอินเพื่อดูและเพิ่มความทรงจำใหม่</p>
-    <label>ชื่อผู้ใช้ (อังกฤษ ตัวเลข หรือ _ )<input id="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="ใช้ตัวอักษรอังกฤษ ตัวเลข หรือ _ ความยาว 3-20 ตัว" autocomplete="username"></label>
-    <label>รหัสผ่าน (อย่างน้อย 6 ตัว)<input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
-    <label id="inviteRow" hidden>รหัสเชิญ<input id="invite" autocomplete="off"></label>
-    <p id="loginError" class="err" role="alert"></p>
-    <button class="btn" id="gateBtn" type="submit">เข้าสู่ระบบ</button>
-    <button class="btn ghost" id="modeBtn" type="button">สร้างบัญชีใหม่</button>
-  </form>
+<section id="intro" class="stage">
+  <div class="win c0 card-auth wide">
+    <div class="bar"><span>our_memories.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <div class="pad center">
+      <span class="art" data-pix="couple" data-s="5"></span>
+      <h1>ความทรงจำของเรา</h1>
+      <p class="soft">พื้นที่ส่วนตัวของเรา 2 คน เก็บรูปและบันทึกเรื่องราวดี ๆ ไว้ด้วยกัน</p>
+      <ul class="feat">
+        <li>📷 เก็บรูปและไดอารี่ไว้ในที่เดียว</li>
+        <li>🔒 เห็นกันแค่สองคน ด้วยรหัสลับของห้อง</li>
+        <li>💌 เข้ามาดูได้ทุกเมื่อ ไม่ต้องล็อกอินใหม่</li>
+      </ul>
+      <button class="btn" id="goLogin" type="button">เข้าสู่ระบบ</button>
+      <button class="btn ghost" id="goSignup" type="button">สร้างบัญชีใหม่</button>
+    </div>
+  </div>
+</section>
+
+<section id="gate" class="stage" hidden>
+  <div class="win c0 card-auth">
+    <div class="bar"><span>login.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <form id="loginForm" class="pad" novalidate>
+      <div class="center hide-short"><span data-pix="heart" data-s="5"></span></div>
+      <h1>เข้าสู่ระบบ</h1>
+      <label>ชื่อผู้ใช้<input id="username" autocomplete="username" autocapitalize="none" spellcheck="false"><small class="ferr"></small></label>
+      <label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password"><small class="ferr"></small></label>
+      <p id="loginError" class="err"></p>
+      <button class="btn" type="submit">เข้าสู่ระบบ</button>
+      <button class="btn ghost" id="toSignup" type="button">สร้างบัญชีใหม่</button>
+    </form>
+  </div>
+</section>
+
+<section id="signup" class="stage" hidden>
+  <div class="win c1 card-auth">
+    <div class="bar"><span>new_account.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <form id="signupForm" class="pad" novalidate>
+      <h1>สร้างบัญชีใหม่</h1>
+      <label>ชื่อผู้ใช้ (อังกฤษ ตัวเลข _ 3-20 ตัว)<input id="suUser" autocomplete="username" autocapitalize="none" spellcheck="false"><small class="ferr"></small></label>
+      <label>รหัสผ่าน (อย่างน้อย 6 ตัว)<input id="suPass" type="password" autocomplete="new-password"><small class="ferr"></small></label>
+      <label>ยืนยันรหัสผ่าน<input id="suPass2" type="password" autocomplete="new-password"><small class="ferr"></small></label>
+      <p id="signupError" class="err"></p>
+      <button class="btn" id="suBtn" type="submit">สร้างบัญชี</button>
+      <button class="btn ghost" id="toLogin" type="button">กลับไปล็อกอิน</button>
+    </form>
+  </div>
+</section>
+
+<section id="pair" class="stage" hidden>
+  <div class="win c3 card-auth">
+    <div class="bar"><span>our_room.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <form id="pairForm" class="pad" novalidate>
+      <h1 id="pairTitle"></h1>
+      <p class="soft" id="pairText"></p>
+      <label id="pairCodeRow">รหัสลับ (อย่างน้อย 6 ตัว)<input id="pairCode" maxlength="40" autocomplete="off"><small class="ferr"></small></label>
+      <label id="pairGreetRow">ข้อความถึงอีกคน (จะขึ้นเป็นแอนิเมชันพิกเซลตอนเขาเข้าห้อง)<textarea id="pairGreet" rows="2" maxlength="120"></textarea><small class="ferr"></small></label>
+      <p id="pairError" class="err"></p>
+      <button class="btn" id="pairBtn" type="submit"></button>
+      <button class="btn ghost" id="pairOut" type="button">ออกจากระบบ</button>
+    </form>
+  </div>
+</section>
+
+<section id="greet" class="stage" hidden>
+  <div class="win c1 card-auth wide">
+    <div class="bar"><span>message.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <div class="pad center">
+      <div id="greetFx" class="fx" aria-hidden="true"></div>
+      <p id="greetText" class="typed" aria-live="polite"></p>
+      <button class="btn ghost" id="greetSkip" type="button">ข้าม ›</button>
+    </div>
+  </div>
 </section>
 
 <main id="app" hidden>
@@ -34,15 +93,15 @@
       <h1><span data-pix="heart" data-s="3"></span> ความทรงจำของเรา <span data-pix="sparkle" data-s="3"></span></h1>
       <input id="search" type="search" placeholder="ค้นหาความทรงจำ…" aria-label="ค้นหา">
       <button class="avatar" id="meBtn" type="button" aria-label="โปรไฟล์ของฉัน"></button>
+      <button class="btn ghost" id="keyBtn" type="button">รหัสห้อง</button>
       <button class="btn" id="newBtn" type="button">+ ความทรงจำใหม่</button>
       <button class="btn ghost" id="logoutBtn" type="button">ออกจากระบบ</button>
     </div>
     <div id="chips" class="chips pad"></div>
   </header>
-
   <div id="grid" class="grid"></div>
   <div id="empty" class="empty" hidden>
-    <span data-pix="mochi" data-s="6"></span>
+    <span data-pix="heart" data-s="6"></span>
     <p>ยังไม่มีความทรงจำที่ตรงกับที่ค้นหา<br>กด “+ ความทรงจำใหม่” เพื่อเพิ่มเรื่องแรก</p>
   </div>
 </main>
@@ -50,13 +109,13 @@
 <dialog id="viewer" class="win"></dialog>
 
 <dialog id="editor" class="win c0">
-  <div class="bar"><span>new_memory.exe</span><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
-  <form id="memForm" class="pad">
-    <label>ชื่อความทรงจำ<input id="title" required maxlength="80"></label>
+  <div class="bar"><span id="editTitle">new_memory.exe</span><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
+  <form id="memForm" class="pad" novalidate>
+    <label>ชื่อความทรงจำ<input id="title" maxlength="80"><small class="ferr"></small></label>
     <div class="row">
-      <label>วันที่<input id="memDate" type="date" required></label>
+      <label>วันที่<input id="memDate" type="date"><small class="ferr"></small></label>
       <label>อารมณ์<select id="mood"><option>🥰</option><option>😆</option><option>🥹</option><option>😴</option><option>🌸</option><option>✨</option></select></label>
-      <label>แท็ก<input id="tag" maxlength="20" placeholder="เช่น เที่ยว"></label>
+      <label>แท็ก<input id="tag" maxlength="20" placeholder="เช่น เที่ยว"><small class="ferr"></small></label>
     </div>
     <label>เล่าเรื่องราว<textarea id="body" rows="5"></textarea></label>
     <label>รูปภาพ (เลือกได้หลายรูป)<input id="files" type="file" accept="image/*" multiple></label>
@@ -65,12 +124,17 @@
   </form>
 </dialog>
 
+<dialog id="spaceDlg" class="win c3">
+  <div class="bar"><span>room_key.exe</span><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
+  <div class="pad" id="spaceBody"></div>
+</dialog>
+
 <dialog id="profile" class="win c1">
   <div class="bar"><span>profile.exe</span><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
   <form id="profForm" class="pad center">
     <div id="profPreview" class="avatar lg"></div>
     <p id="profName" class="soft"></p>
-    <label>เลือกรูปโปรไฟล์ใหม่<input id="profFile" type="file" accept="image/*"></label>
+    <label>เลือกรูปโปรไฟล์ใหม่<input id="profFile" type="file" accept="image/*"><small class="ferr"></small></label>
     <button id="profSave" class="btn" type="submit">บันทึกรูป</button>
   </form>
 </dialog>
