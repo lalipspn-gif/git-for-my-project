@@ -1,12 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To My Babe</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ความทรงจำของเรา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>สวัสดีที่รัก</h1>
-    <p>i love you babe 💕</p>
+
+<section id="gate" class="win c0">
+  <div class="bar"><span>login.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+  <form id="loginForm" class="pad">
+    <div class="center"><span data-pix="mochi" data-s="6"></span></div>
+    <h1>ความทรงจำของเรา</h1>
+    <p class="soft">ล็อกอินเพื่อดูและเพิ่มความทรงจำใหม่</p>
+    <label>อีเมล<input id="email" type="email" required autocomplete="username"></label>
+    <label>รหัสผ่าน<input id="password" type="password" required autocomplete="current-password"></label>
+    <p id="loginError" class="err" role="alert"></p>
+    <button class="btn" type="submit">เข้าสู่ระบบ</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <header class="top win c2">
+    <div class="bar"><span>memories.exe</span><i class="dots"><b></b><b></b><b></b></i></div>
+    <div class="tools pad">
+      <h1><span data-pix="heart" data-s="3"></span> ความทรงจำของเรา <span data-pix="sparkle" data-s="3"></span></h1>
+      <input id="search" type="search" placeholder="ค้นหาความทรงจำ…" aria-label="ค้นหา">
+      <button class="btn" id="newBtn" type="button">+ ความทรงจำใหม่</button>
+      <button class="btn ghost" id="logoutBtn" type="button">ออกจากระบบ</button>
+    </div>
+    <div id="chips" class="chips pad"></div>
+  </header>
+
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden>
+    <span data-pix="mochi" data-s="6"></span>
+    <p>ยังไม่มีความทรงจำที่ตรงกับที่ค้นหา<br>กด “+ ความทรงจำใหม่” เพื่อเพิ่มเรื่องแรก</p>
+  </div>
+</main>
+
+<dialog id="viewer" class="win"></dialog>
+
+<dialog id="editor" class="win c0">
+  <div class="bar"><span>new_memory.exe</span><button class="x" type="button" data-close aria-label="ปิด">✕</button></div>
+  <form id="memForm" class="pad">
+    <label>ชื่อความทรงจำ<input id="title" required maxlength="80"></label>
+    <div class="row">
+      <label>วันที่<input id="memDate" type="date" required></label>
+      <label>อารมณ์<select id="mood"><option>🥰</option><option>😆</option><option>🥹</option><option>😴</option><option>🌸</option><option>✨</option></select></label>
+      <label>แท็ก<input id="tag" maxlength="20" placeholder="เช่น เที่ยว"></label>
+    </div>
+    <label>เล่าเรื่องราว<textarea id="body" rows="5"></textarea></label>
+    <label>รูปภาพ (เลือกได้หลายรูป)<input id="files" type="file" accept="image/*" multiple></label>
+    <div id="preview"></div>
+    <button id="saveBtn" class="btn" type="submit">บันทึก</button>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="fuc.js"></script>
 </body>
 </html>
